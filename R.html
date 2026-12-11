@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لكحبتي لؤوشة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://files.catbox.moe/bpnu9h.jpg');
+            background-color: #2b2629;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #d6cfc9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .box {
+            background: rgba(34, 30, 32, 0.84);
+            padding: 18px 20px;
+            border-radius: 18px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 24px rgba(214, 184, 178, 0.28), 0 8px 22px rgba(0, 0, 0, 0.45);
+            max-width: 240px;
+            width: 82%;
+            border: 1.5px solid rgba(214, 184, 178, 0.42);
+        }
+        .bow {
+            font-size: 28px;
+            margin-bottom: 4px;
+            animation: bounce 2s infinite;
+        }
+        input {
+            padding: 8px 10px;
+            width: 84%;
+            border-radius: 11px;
+            border: 1.5px solid rgba(214, 184, 178, 0.35);
+            margin: 9px 0 11px;
+            text-align: center;
+            font-size: 13px;
+            outline: none;
+            background: rgba(24, 21, 23, 0.85);
+            color: #e8dfd9;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #d6b8b2;
+            background: rgba(20, 17, 19, 0.95);
+        }
+        button {
+            background: rgba(214, 184, 178, 0.18);
+            color: #efe5df;
+            border: 1px solid rgba(214, 184, 178, 0.5);
+            padding: 7px 16px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+        button:hover {
+            transform: scale(1.04);
+            background: rgba(214, 184, 178, 0.3);
+            box-shadow: 0 0 14px rgba(214, 184, 178, 0.3);
+        }
+        #reward-screen {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .trophy {
+            font-size: 26px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 12.5px;
+            color: #cfc6c0;
+            margin: 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- شاشة كلمة السّرّ -->
+    <div class="box" id="login-screen">
+        <div class="bow">🖕🏽</div>
+        <p>اكتب كلمة السر يشرموط</p>
+        <input type="text" id="pass-input" placeholder="اكتب الكلمة هنا..." onkeypress="if(event.key === 'Enter') checkPassword()">
+        <br>
+        <button onclick="checkPassword()">فتح الجائزة</button>
+        <p id="error-msg" style="color: #e09a9a; font-size: 11.5px; display: none; margin-top: 8px;">كلمة السّرّ مش صح، حاول تاني!</p>
+    </div>
+
+    <!-- شاشة الجائزة -->
+    <div class="box" id="reward-screen">
+        <div class="trophy">💞💗💕💓💘💖</div>
+        <p>
+            لولي اللي بيهتم بمذاكرته وواجباته وبيذاكر أول بأول.. سعيد إنك بقيت كدا وسعيد جدًا بخطوتك الأولى وبدرجاتك في الاختبارات وصحيح إنك نقصت شوية بس دا طبيعي عشان دي أول مرة، ومع المرات الجاية وفي كل مرة مستواك هيتحسن عن اللي قبلها، مش دايمًا بعرف أعبّر بالكلام بس اعرف إني فخور جدًا بيك وبمجهودك كحبتي الشطورة
+        </p>
+        <button onclick="fireConfetti()" style="margin-top: 12px;">🎉</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const secretWord = "بحب الدادي رشودي"; 
+            const userInput = document.getElementById("pass-input").value.trim();
+
+            if (userInput === secretWord) {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("reward-screen").style.display = "block";
+                fireConfetti();
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#e3c7c1', '#cfc6c0', '#8f8582', '#ffffff']
+            });
+        }
+    </script>
+
+</body>
+</html>
